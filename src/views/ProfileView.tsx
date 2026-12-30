@@ -118,14 +118,25 @@ export function ProfileView() {
               <option value="USD">$ USD</option>
             </select>
           </label>
-          <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 10 }}>
-            <span style={{ fontSize: 12.5, color: 'var(--good)', display: 'flex', alignItems: 'center', gap: 5 }}>
-              {profileMsg && <><CheckCircle2 size={14} /> {profileMsg}</>}
-            </span>
-            <button type="button" className="btn btn-primary" onClick={handleSaveProfile}>
-              Save Profile
-            </button>
-          </div>
+          <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+            <span style={{ fontSize: 12.5, fontWeight: 600 }}>Appearance</span>
+            <select
+              className="select"
+              value={state.profile.theme === 'dark' ? 'dark' : 'light'}
+              onChange={(e) => updateProfile({ theme: e.target.value === 'dark' ? 'dark' : 'light' })}
+            >
+              <option value="light">Light mode</option>
+              <option value="dark">Dark mode</option>
+            </select>
+          </label>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+          <span style={{ fontSize: 12.5, color: 'var(--good)', display: 'flex', alignItems: 'center', gap: 5 }}>
+            {profileMsg && <><CheckCircle2 size={14} /> {profileMsg}</>}
+          </span>
+          <button type="button" className="btn btn-primary" onClick={handleSaveProfile}>
+            Save Profile
+          </button>
         </div>
       </div>
 

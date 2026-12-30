@@ -82,15 +82,15 @@ export function ExplorerView() {
           <span>Interactive Cause &amp; Effect Map (Click any node)</span>
           <div style={{ display: 'flex', gap: 12, textTransform: 'none', fontWeight: 600, fontSize: 11.5 }}>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-              <span style={{ width: 9, height: 9, borderRadius: '50%', background: '#0284C7' }} />
+              <span style={{ width: 9, height: 9, borderRadius: '50%', background: 'var(--svg-up)' }} />
               Upstream Driver
             </span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-              <span style={{ width: 9, height: 9, borderRadius: '50%', background: '#1D4ED8' }} />
+              <span style={{ width: 9, height: 9, borderRadius: '50%', background: 'var(--svg-sel-fill)' }} />
               Selected
             </span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-              <span style={{ width: 9, height: 9, borderRadius: '50%', background: '#7C3AED' }} />
+              <span style={{ width: 9, height: 9, borderRadius: '50%', background: 'var(--svg-down)' }} />
               Downstream Ripple
             </span>
           </div>
@@ -104,13 +104,13 @@ export function ExplorerView() {
         >
           <defs>
             <marker id="arr-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#CBD5E1" />
+              <path d="M 0 1 L 10 5 L 0 9 z" style={{ fill: 'var(--svg-edge-dim)' }} />
             </marker>
             <marker id="arr-up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284C7" />
+              <path d="M 0 1 L 10 5 L 0 9 z" style={{ fill: 'var(--svg-up)' }} />
             </marker>
             <marker id="arr-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED" />
+              <path d="M 0 1 L 10 5 L 0 9 z" style={{ fill: 'var(--svg-down)' }} />
             </marker>
           </defs>
 
@@ -120,7 +120,7 @@ export function ExplorerView() {
             if (!a || !b) return null;
             const isUp = to === metric.id;
             const isDown = from === metric.id;
-            const stroke = isUp ? '#0284C7' : isDown ? '#7C3AED' : '#CBD5E1';
+            const stroke = isUp ? 'var(--svg-up)' : isDown ? 'var(--svg-down)' : 'var(--svg-edge-dim)';
             const mk = isUp ? 'url(#arr-up)' : isDown ? 'url(#arr-down)' : 'url(#arr-dim)';
             const dx = b.x - a.x;
             const dy = b.y - a.y;
@@ -136,7 +136,7 @@ export function ExplorerView() {
                 y1={y1}
                 x2={x2}
                 y2={y2}
-                stroke={stroke}
+                style={{ stroke }}
                 strokeWidth={isUp || isDown ? 2.4 : 1.3}
                 markerEnd={mk}
               />
@@ -147,9 +147,21 @@ export function ExplorerView() {
             const isSel = n.id === metric.id;
             const isUp = upstream.has(n.id);
             const isDown = downstream.has(n.id);
-            const fill = isSel ? '#1D4ED8' : isUp ? '#E0F2FE' : isDown ? '#F3E8FF' : '#F8FAFC';
-            const stroke = isSel ? '#1E3A8A' : isUp ? '#0284C7' : isDown ? '#7C3AED' : '#CBD5E1';
-            const txt = isSel ? '#FFFFFF' : '#0F172A';
+            const fill = isSel
+              ? 'var(--svg-sel-fill)'
+              : isUp
+                ? 'var(--svg-up-fill)'
+                : isDown
+                  ? 'var(--svg-down-fill)'
+                  : 'var(--svg-node-bg)';
+            const stroke = isSel
+              ? 'var(--svg-sel-stroke)'
+              : isUp
+                ? 'var(--svg-up)'
+                : isDown
+                  ? 'var(--svg-down)'
+                  : 'var(--svg-node-stroke)';
+            const txt = isSel ? '#FFFFFF' : 'var(--svg-node-text)';
             return (
               <g
                 key={n.id}
@@ -165,15 +177,14 @@ export function ExplorerView() {
                   width={92}
                   height={36}
                   rx={9}
-                  fill={fill}
-                  stroke={stroke}
+                  style={{ fill, stroke }}
                   strokeWidth={isSel ? 2.2 : 1.4}
                 />
                 <text
                   x={n.x}
                   y={n.y + 4.5}
                   textAnchor="middle"
-                  fill={txt}
+                  style={{ fill: txt }}
                   fontSize={12}
                   fontWeight={isSel ? 700 : 600}
                   fontFamily="Inter, sans-serif"

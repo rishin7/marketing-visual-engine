@@ -274,12 +274,15 @@ export interface DailyActivity {
   quizAnswered: number;
 }
 
+export type ThemeMode = 'light' | 'dark';
+
 export interface LearnerProfile {
   name: string;
   experienceLevel: 'beginner' | 'intermediate' | 'advanced';
   dailyNewGoal: number;
   dailyReviewGoal: number;
   currency: CurrencyCode;
+  theme?: ThemeMode;
   onboarded: boolean;
   createdAt: number;
 }

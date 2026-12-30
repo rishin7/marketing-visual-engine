@@ -6,9 +6,11 @@ import {
   Brain,
   Flame,
   Home,
+  Moon,
   Search,
   Sliders,
   Stethoscope,
+  Sun,
   User,
 } from 'lucide-react';
 import { useLearner } from '../context/LearnerContext';
@@ -29,6 +31,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     navigate,
     state,
     setCurrency,
+    theme,
+    toggleTheme,
     setSearchOpen,
     dueTermIds,
     masteredCount,
@@ -160,6 +164,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 $ USD
               </button>
             </div>
+            <button
+              type="button"
+              id="btn-theme-toggle"
+              className="btn btn-sm"
+              style={{ padding: '6px 9px' }}
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            >
+              {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+            </button>
           </div>
         </header>
 

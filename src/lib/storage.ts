@@ -6,6 +6,7 @@ import type {
   SavedSnapshot,
   SimState,
   SrsState,
+  ThemeMode,
 } from '../types';
 
 export const STORAGE_KEY = 'mve_learner_state_v1';
@@ -35,6 +36,7 @@ export function createDefaultLearnerState(now = Date.now()): LearnerState {
       dailyNewGoal: 8,
       dailyReviewGoal: 15,
       currency: 'INR',
+      theme: 'light',
       onboarded: false,
       createdAt: now,
     },
@@ -148,6 +150,7 @@ export function validateLearnerState(
       ? expLevel
       : 'beginner';
   const currency: CurrencyCode = p.currency === 'USD' ? 'USD' : 'INR';
+  const theme: ThemeMode = p.theme === 'dark' ? 'dark' : 'light';
 
   const progress: Record<string, SrsState> = {};
   if (isPlainObject(raw.progress)) {
@@ -255,6 +258,7 @@ export function validateLearnerState(
           ? Math.min(100, Math.max(1, Math.round(p.dailyReviewGoal)))
           : 15,
         currency,
+        theme,
         onboarded: Boolean(p.onboarded),
         createdAt: isFiniteNum(p.createdAt) ? p.createdAt : Date.now(),
       },

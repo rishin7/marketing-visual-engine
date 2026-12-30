@@ -1,10 +1,14 @@
 :root {
+  color-scheme: light;
+
   /* Palette — crisp light editorial learning studio */
   --bg-canvas: #f5f7fb;
   --bg-surface: #ffffff;
   --bg-subtle: #eef2f7;
   --bg-hover: #f8fafc;
   --bg-inset: #f1f5f9;
+  --topbar-bg: rgba(245, 247, 251, 0.88);
+  --backdrop-bg: rgba(15, 23, 42, 0.36);
 
   --border-default: #e2e8f0;
   --border-strong: #cbd5e1;
@@ -18,27 +22,60 @@
   --brand: #1d4ed8;
   --brand-hover: #1e40af;
   --brand-soft: #eff6ff;
+  --brand-soft-strong: #dbeafe;
   --brand-border: #bfdbfe;
 
   --good: #047857;
+  --good-hover: #065f46;
   --good-soft: #ecfdf5;
   --good-border: #a7f3d0;
+  --good-ink: #065f46;
+  --good-ink-deep: #064e3b;
 
   --bad: #dc2626;
+  --bad-hover-bg: #fee2e2;
   --bad-soft: #fef2f2;
   --bad-border: #fecaca;
+  --bad-ink: #991b1b;
+  --bad-ink-deep: #7f1d1d;
 
   --warn: #b45309;
+  --warn-hover-bg: #fef3c7;
   --warn-soft: #fffbeb;
   --warn-border: #fde68a;
+  --warn-ink: #78350f;
 
   --info: #0369a1;
   --info-soft: #f0f9ff;
   --info-border: #bae6fd;
+  --info-ink: #0c4a6e;
 
   --violet: #6d28d9;
   --violet-soft: #f5f3ff;
   --violet-border: #ddd6fe;
+  --violet-ink: #4c1d95;
+
+  --active-tab-bg: #0f172a;
+  --active-tab-ink: #ffffff;
+  --example-calc-bg: rgba(255, 255, 255, 0.78);
+  --hero-gradient: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+  --ripple-gradient: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+  --pb-good-bg: linear-gradient(180deg, rgba(4, 120, 87, 0.04) 0%, #ffffff 60px);
+  --pb-bad-bg: linear-gradient(180deg, rgba(220, 38, 38, 0.04) 0%, #ffffff 60px);
+  --pb-info-bg: linear-gradient(180deg, rgba(3, 105, 161, 0.04) 0%, #ffffff 60px);
+  --pb-violet-bg: linear-gradient(180deg, rgba(109, 40, 217, 0.04) 0%, #ffffff 60px);
+
+  /* SVG Dependency Map tokens */
+  --svg-edge-dim: #cbd5e1;
+  --svg-up: #0284c7;
+  --svg-up-fill: #e0f2fe;
+  --svg-down: #7c3aed;
+  --svg-down-fill: #f3e8ff;
+  --svg-sel-fill: #1d4ed8;
+  --svg-sel-stroke: #1e3a8a;
+  --svg-node-bg: #f8fafc;
+  --svg-node-stroke: #cbd5e1;
+  --svg-node-text: #0f172a;
 
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -65,4 +102,87 @@
 
   /* Motion */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-canvas: #0b1120;
+  --bg-surface: #111827;
+  --bg-subtle: #1e293b;
+  --bg-hover: #172033;
+  --bg-inset: #0f172a;
+  --topbar-bg: rgba(11, 17, 32, 0.88);
+  --backdrop-bg: rgba(2, 6, 23, 0.68);
+
+  --border-default: #1f2937;
+  --border-strong: #334155;
+  --border-focus: #60a5fa;
+
+  --ink-primary: #f1f5f9;
+  --ink-secondary: #cbd5e1;
+  --ink-muted: #94a3b8;
+  --ink-inverse: #ffffff;
+
+  --brand: #3b82f6;
+  --brand-hover: #2563eb;
+  --brand-soft: rgba(59, 130, 246, 0.16);
+  --brand-soft-strong: rgba(59, 130, 246, 0.28);
+  --brand-border: rgba(96, 165, 250, 0.35);
+
+  --good: #10b981;
+  --good-hover: #059669;
+  --good-soft: rgba(16, 185, 129, 0.14);
+  --good-border: rgba(52, 211, 153, 0.32);
+  --good-ink: #6ee7b7;
+  --good-ink-deep: #a7f3d0;
+
+  --bad: #ef4444;
+  --bad-hover-bg: rgba(239, 68, 68, 0.24);
+  --bad-soft: rgba(239, 68, 68, 0.14);
+  --bad-border: rgba(248, 113, 113, 0.34);
+  --bad-ink: #fca5a5;
+  --bad-ink-deep: #fecaca;
+
+  --warn: #f59e0b;
+  --warn-hover-bg: rgba(245, 158, 11, 0.24);
+  --warn-soft: rgba(245, 158, 11, 0.14);
+  --warn-border: rgba(251, 191, 36, 0.34);
+  --warn-ink: #fde68a;
+
+  --info: #38bdf8;
+  --info-soft: rgba(14, 165, 233, 0.14);
+  --info-border: rgba(56, 189, 248, 0.32);
+  --info-ink: #bae6fd;
+
+  --violet: #a78bfa;
+  --violet-soft: rgba(139, 92, 246, 0.16);
+  --violet-border: rgba(167, 139, 250, 0.34);
+  --violet-ink: #ddd6fe;
+
+  --active-tab-bg: #3b82f6;
+  --active-tab-ink: #ffffff;
+  --example-calc-bg: rgba(15, 23, 42, 0.65);
+  --hero-gradient: linear-gradient(135deg, #111827 0%, #172554 100%);
+  --ripple-gradient: linear-gradient(135deg, #111827 0%, #0c233a 100%);
+  --pb-good-bg: linear-gradient(180deg, rgba(16, 185, 129, 0.1) 0%, #111827 64px);
+  --pb-bad-bg: linear-gradient(180deg, rgba(239, 68, 68, 0.1) 0%, #111827 64px);
+  --pb-info-bg: linear-gradient(180deg, rgba(56, 189, 248, 0.1) 0%, #111827 64px);
+  --pb-violet-bg: linear-gradient(180deg, rgba(167, 139, 250, 0.12) 0%, #111827 64px);
+
+  --svg-edge-dim: #334155;
+  --svg-up: #38bdf8;
+  --svg-up-fill: #082f49;
+  --svg-down: #a78bfa;
+  --svg-down-fill: #2e1065;
+  --svg-sel-fill: #2563eb;
+  --svg-sel-stroke: #93c5fd;
+  --svg-node-bg: #1e293b;
+  --svg-node-stroke: #475569;
+  --svg-node-text: #f1f5f9;
+
+  --shadow-xs: 0 1px 2px rgba(2, 6, 23, 0.35);
+  --shadow-sm: 0 2px 8px rgba(2, 6, 23, 0.45);
+  --shadow-md: 0 12px 30px rgba(2, 6, 23, 0.55);
+  --shadow-lg: 0 24px 60px rgba(2, 6, 23, 0.7);
 }

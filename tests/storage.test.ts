@@ -12,6 +12,7 @@ describe('storage validation, backup round-trip, and streaks', () => {
   it('round-trips exported JSON cleanly', () => {
     const s = createDefaultLearnerState(1000);
     s.profile.name = 'Rishin';
+    s.profile.theme = 'dark';
     s.bookmarks = ['roas', 'cpm'];
     s.notes = { roas: 'Check break-even first' };
     s.progress = { roas: markTermMastered(undefined, 2000) };
@@ -21,9 +22,18 @@ describe('storage validation, backup round-trip, and streaks', () => {
     expect(parsed.ok).toBe(true);
     if (parsed.ok) {
       expect(parsed.state.profile.name).toBe('Rishin');
+      expect(parsed.state.profile.theme).toBe('dark');
       expect(parsed.state.bookmarks).toEqual(['roas', 'cpm']);
       expect(parsed.state.notes.roas).toBe('Check break-even first');
       expect(parsed.state.progress.roas.status).toBe('mastered');
+    }
+
+    const legacy = JSON.parse(json);
+    delete legacy.profile.theme;
+    const legacyParsed = parseImportedBackup(JSON.stringify(legacy));
+    expect(legacyParsed.ok).toBe(true);
+    if (legacyParsed.ok) {
+      expect(legacyParsed.state.profile.theme).toBe('light');
     }
   });
 

@@ -198,7 +198,7 @@ export function TodayView() {
             flexDirection: 'column',
             justifyContent: 'space-between',
             gap: 14,
-            background: 'linear-gradient(135deg, #ffffff 0%, #eff6ff 100%)',
+            background: 'var(--hero-gradient)',
             borderColor: 'var(--brand-border)',
           }}
         >

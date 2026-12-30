@@ -68,6 +68,7 @@ function DeltaPill({
 export function SimulatorView() {
   const {
     state,
+    theme,
     simState,
     setSimState,
     applyFatigue,
@@ -173,6 +174,14 @@ export function SimulatorView() {
       return Number(safeDiv(1, mPct / 100).toFixed(2));
     });
 
+    const isDark = theme === 'dark';
+    const gridColor = isDark ? '#1F2937' : '#E2E8F0';
+    const tickColor = isDark ? '#94A3B8' : '#475569';
+    const legendColor = isDark ? '#CBD5E1' : '#334155';
+    const lineColor = isDark ? '#60A5FA' : '#1D4ED8';
+    const fillColor = isDark ? 'rgba(96, 165, 250, 0.14)' : 'rgba(29, 78, 216, 0.1)';
+    const berColor = isDark ? '#F87171' : '#DC2626';
+
     if (chartRef.current) chartRef.current.destroy();
     chartRef.current = new Chart(ctx, {
       type: 'line',
@@ -182,8 +191,8 @@ export function SimulatorView() {
           {
             label: 'Projected ROAS (x)',
             data: roasPoints,
-            borderColor: '#1D4ED8',
-            backgroundColor: 'rgba(29, 78, 216, 0.1)',
+            borderColor: lineColor,
+            backgroundColor: fillColor,
             fill: true,
             tension: 0.3,
             borderWidth: 2.5,
@@ -192,7 +201,7 @@ export function SimulatorView() {
           {
             label: 'Break-Even ROAS (x)',
             data: berPoints,
-            borderColor: '#DC2626',
+            borderColor: berColor,
             borderDash: [6, 5],
             borderWidth: 2,
             pointRadius: 0,
@@ -205,17 +214,28 @@ export function SimulatorView() {
         maintainAspectRatio: false,
         interaction: { mode: 'index', intersect: false },
         plugins: {
-          legend: { position: 'top', labels: { boxWidth: 12, font: { family: 'Inter', size: 11.5 } } },
+          legend: {
+            position: 'top',
+            labels: {
+              color: legendColor,
+              boxWidth: 12,
+              font: { family: 'Inter', size: 11.5 },
+            },
+          },
         },
         scales: {
           y: {
             beginAtZero: true,
-            grid: { color: '#E2E8F0' },
-            ticks: { font: { family: 'JetBrains Mono', size: 11 }, callback: (v) => `${v}x` },
+            grid: { color: gridColor },
+            ticks: {
+              color: tickColor,
+              font: { family: 'JetBrains Mono', size: 11 },
+              callback: (v) => `${v}x`,
+            },
           },
           x: {
             grid: { display: false },
-            ticks: { font: { family: 'JetBrains Mono', size: 10.5 } },
+            ticks: { color: tickColor, font: { family: 'JetBrains Mono', size: 10.5 } },
           },
         },
       },
@@ -224,7 +244,7 @@ export function SimulatorView() {
     return () => {
       chartRef.current?.destroy();
     };
-  }, [simState, applyFatigue, chartAxis, currency]);
+  }, [simState, applyFatigue, chartAxis, currency, theme]);
 
   const funnelStages = [
     { label: 'Impressions', value: metrics.impressions, sub: `CPM ${formatMoney(metrics.effCpm, currency, 0)}`, pct: 100, color: '#2563EB' },
@@ -328,7 +348,7 @@ export function SimulatorView() {
       )}
 
       {/* Ripple Banner */}
-      <div className="card card-pad" style={{ background: 'linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%)', borderColor: 'var(--info-border)', padding: 15 }}>
+      <div className="card card-pad" style={{ background: 'var(--ripple-gradient)', borderColor: 'var(--info-border)', padding: 15 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, marginBottom: 6 }}>
           <strong style={{ fontSize: 14.5 }}>{rippleBanner.title}</strong>
           <span className="pill pill-info">{rippleBanner.badge}</span>

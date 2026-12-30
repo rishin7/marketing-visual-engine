@@ -25,6 +25,7 @@ import type {
   SliderKey,
   SrsRating,
   SrsStatus,
+  ThemeMode,
 } from '../types';
 
 interface LearnerContextValue {
@@ -41,6 +42,9 @@ interface LearnerContextValue {
   updateProfile: (patch: Partial<LearnerProfile>) => void;
   dismissOnboarding: () => void;
   setCurrency: (currency: CurrencyCode) => void;
+  theme: ThemeMode;
+  setTheme: (theme: ThemeMode) => void;
+  toggleTheme: () => void;
   reviewTerm: (termId: string, rating: SrsRating) => void;
   toggleMastered: (termId: string) => void;
   queueForReview: (termIds: string[]) => void;
@@ -188,8 +192,30 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
     }));
   }, []);
 
+  const theme: ThemeMode = state.profile.theme === 'dark' ? 'dark' : 'light';
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      window.localStorage.setItem('mve_theme', theme);
+    } catch {
+      // ignore private browsing errors
+    }
+  }, [theme]);
+
   const setCurrency = useCallback((currency: CurrencyCode) => {
     setState((prev) => ({ ...prev, profile: { ...prev.profile, currency } }));
+  }, []);
+
+  const setTheme = useCallback((nextTheme: ThemeMode) => {
+    setState((prev) => ({ ...prev, profile: { ...prev.profile, theme: nextTheme } }));
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setState((prev) => {
+      const next: ThemeMode = prev.profile.theme === 'dark' ? 'light' : 'dark';
+      return { ...prev, profile: { ...prev.profile, theme: next } };
+    });
   }, []);
 
   const reviewTerm = useCallback((termId: string, rating: SrsRating) => {
@@ -393,6 +419,9 @@ export function LearnerProvider({ children }: { children: React.ReactNode }) {
     updateProfile,
     dismissOnboarding,
     setCurrency,
+    theme,
+    setTheme,
+    toggleTheme,
     reviewTerm,
     toggleMastered,
     queueForReview,

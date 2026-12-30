@@ -221,23 +221,23 @@ export function TermDrawer() {
             <div className="section-label" style={{ color: 'var(--good)', marginBottom: 6 }}>
               Worked Example
             </div>
-            <div style={{ fontSize: 13.2, color: '#064e3b' }}>{term.example.scenario}</div>
+            <div style={{ fontSize: 13.2, color: 'var(--good-ink-deep)' }}>{term.example.scenario}</div>
             {term.example.calculation && (
               <div
                 className="mono"
                 style={{
                   marginTop: 8,
                   fontSize: 12.2,
-                  background: 'rgba(255,255,255,0.75)',
+                  background: 'var(--example-calc-bg)',
                   padding: '6px 10px',
                   borderRadius: 'var(--r-xs)',
-                  color: '#065f46',
+                  color: 'var(--good-ink)',
                 }}
               >
                 {term.example.calculation}
               </div>
             )}
-            <div style={{ marginTop: 7, fontSize: 13.2, fontWeight: 700, color: '#065f46' }}>
+            <div style={{ marginTop: 7, fontSize: 13.2, fontWeight: 700, color: 'var(--good-ink)' }}>
               Result: {term.example.result}
             </div>
           </section>
