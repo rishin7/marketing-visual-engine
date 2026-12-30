@@ -3,9 +3,10 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { DIAGNOSTIC_SCENARIOS } from '../src/data/diagnostics';
 import { EXPLORER_METRICS } from '../src/data/explorer';
+import { TERM_PLAYBOOKS } from '../src/data/playbooks';
 import { CAUSE_EFFECT_QUIZZES } from '../src/data/quizzes';
 import { SLIDERS } from '../src/data/simulator';
-import { ALL_TERMS } from '../src/data/terms';
+import { ALL_TERMS, TERM_BY_EXP_ID } from '../src/data/terms';
 import { TRACKS } from '../src/data/tracks';
 import { CHECK_FNS, MINI_CALCS } from '../src/lib/formulas';
 import {
@@ -153,5 +154,34 @@ describe('term library & quiz content integrity', () => {
     const dg = generateDiagnosticQuestions(DIAGNOSTIC_SCENARIOS, 5, 42);
     expect(dg.length).toBe(5);
     expect(DIAGNOSTIC_TRACK_IDS.has('brand-positioning')).toBe(false);
+  });
+
+  it('provides bespoke When Up & When Down check/action playbooks for every single term and explorer metric', () => {
+    const validIds = new Set(ALL_TERMS.map((t) => t.id));
+    const pbIds = Object.keys(TERM_PLAYBOOKS);
+    const missing = ALL_TERMS.filter((t) => !TERM_PLAYBOOKS[t.id]).map((t) => t.id);
+    const extras = pbIds.filter((id) => !validIds.has(id));
+    expect(missing).toEqual([]);
+    expect(extras).toEqual([]);
+
+    for (const t of ALL_TERMS) {
+      const pb = TERM_PLAYBOOKS[t.id];
+      for (const side of ['whenUp', 'whenDown'] as const) {
+        const list = pb[side];
+        expect(list.checks.length, `${t.id}.${side}.checks < 2`).toBeGreaterThanOrEqual(2);
+        expect(list.actions.length, `${t.id}.${side}.actions < 2`).toBeGreaterThanOrEqual(2);
+        expect(new Set(list.checks).size, `${t.id}.${side}.checks dup`).toBe(list.checks.length);
+        expect(new Set(list.actions).size, `${t.id}.${side}.actions dup`).toBe(list.actions.length);
+        for (const item of [...list.checks, ...list.actions]) {
+          expect(item.trim().length, `${t.id}.${side} short item`).toBeGreaterThan(10);
+        }
+      }
+    }
+
+    for (const em of EXPLORER_METRICS) {
+      const linked = TERM_BY_EXP_ID[em.id];
+      expect(linked, `Explorer metric ${em.id} missing linked term`).toBeDefined();
+      expect(TERM_PLAYBOOKS[linked.id], `Explorer metric ${em.id} missing playbook`).toBeDefined();
+    }
   });
 });

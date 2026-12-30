@@ -928,6 +928,110 @@ input[type="range"]::-moz-range-thumb {
   transition: transform 0.35s var(--ease);
 }
 
+/* ================= MOVEMENT PLAYBOOKS (↑ / ↓ CHECKS & ACTIONS) ================= */
+.pb-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pb-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+}
+
+.pb-good { border-top: 3px solid var(--good); background: linear-gradient(180deg, rgba(4, 120, 87, 0.03) 0%, #fff 60px); }
+.pb-bad { border-top: 3px solid var(--bad); background: linear-gradient(180deg, rgba(220, 38, 38, 0.03) 0%, #fff 60px); }
+.pb-info { border-top: 3px solid var(--info); background: linear-gradient(180deg, rgba(3, 105, 161, 0.03) 0%, #fff 60px); }
+.pb-violet { border-top: 3px solid var(--violet); background: linear-gradient(180deg, rgba(109, 40, 217, 0.03) 0%, #fff 60px); }
+
+.pb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pb-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.pb-summary {
+  font-size: 12.6px;
+  color: var(--ink-secondary);
+  line-height: 1.45;
+  padding-bottom: 4px;
+  border-bottom: 1px dashed var(--border-default);
+}
+
+.pb-subhead {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.pb-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pb-item {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--border-default);
+  background: var(--bg-hover);
+  text-align: left;
+  font-size: 12.6px;
+  line-height: 1.42;
+  color: var(--ink-primary);
+  transition: background 0.14s var(--ease), border-color 0.14s var(--ease), opacity 0.14s var(--ease);
+}
+
+.pb-item:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+.pb-item.done {
+  background: var(--good-soft);
+  border-color: var(--good-border);
+  color: #065f46;
+  text-decoration: line-through;
+  text-decoration-color: rgba(4, 120, 87, 0.45);
+}
+
+.pb-check-icon {
+  display: inline-flex;
+  margin-top: 2px;
+  flex-shrink: 0;
+  color: var(--ink-muted);
+}
+
+.pb-item.done .pb-check-icon {
+  color: var(--good);
+}
+
 /* ================= ANIMATIONS ================= */
 @keyframes fadeIn {
   from { opacity: 0; }

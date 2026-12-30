@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
-  ArrowDown,
-  ArrowUp,
   ArrowUpDown,
   Bookmark,
   BookmarkCheck,
@@ -12,11 +10,13 @@ import {
   X,
 } from 'lucide-react';
 import { useLearner } from '../context/LearnerContext';
+import { TERM_PLAYBOOKS } from '../data/playbooks';
 import { ALL_TERMS, TERM_MAP } from '../data/terms';
 import { TRACK_MAP } from '../data/tracks';
 import { buildLessonQuickCheck } from '../lib/quizGen';
 import { formatIntervalLabel } from '../lib/srs';
 import { MiniCalc } from './MiniCalc';
+import { MovementPlaybookCards } from './MovementPlaybookCards';
 import type { SrsRating } from '../types';
 
 export function TermDrawer() {
@@ -242,27 +242,26 @@ export function TermDrawer() {
             </div>
           </section>
 
-          {/* When Up / When Down */}
-          {(term.whenUp || term.whenDown) && (
-            <div className="grid-2" style={{ gap: 10 }}>
-              {term.whenUp && (
-                <div style={{ padding: 12, borderRadius: 'var(--r-sm)', border: '1px solid var(--info-border)', background: 'var(--info-soft)' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 11.5, fontWeight: 700, color: 'var(--info)', marginBottom: 4 }}>
-                    <ArrowUp size={13} /> When this increases (↑)
-                  </div>
-                  <div style={{ fontSize: 12.5, color: '#0c4a6e' }}>{term.whenUp}</div>
-                </div>
-              )}
-              {term.whenDown && (
-                <div style={{ padding: 12, borderRadius: 'var(--r-sm)', border: '1px solid var(--violet-border)', background: 'var(--violet-soft)' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 11.5, fontWeight: 700, color: 'var(--violet)', marginBottom: 4 }}>
-                    <ArrowDown size={13} /> When this decreases (↓)
-                  </div>
-                  <div style={{ fontSize: 12.5, color: '#4c1d95' }}>{term.whenDown}</div>
-                </div>
-              )}
-            </div>
-          )}
+          {/* When Up / When Down Check & Action Playbook */}
+          {TERM_PLAYBOOKS[term.id] ? (
+            <section style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <div className="section-label" style={{ marginBottom: 0 }}>
+                <span>What to Check &amp; Do (Interactive Playbook)</span>
+                <span style={{ textTransform: 'none', fontWeight: 500, fontSize: 11 }}>
+                  Click items to check off
+                </span>
+              </div>
+              <MovementPlaybookCards
+                metricId={term.id}
+                metricName={term.term}
+                dir={term.dir}
+                playbook={TERM_PLAYBOOKS[term.id]}
+                upSummary={term.whenUp}
+                downSummary={term.whenDown}
+                compact
+              />
+            </section>
+          ) : null}
 
           {/* Cause & Effect Ripples */}
           <section style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>

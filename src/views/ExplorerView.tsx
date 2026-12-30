@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { ArrowDown, ArrowUp, BookOpen, Sliders } from 'lucide-react';
 import { useLearner } from '../context/LearnerContext';
 import { DEP_EDGES, DEP_NODES, EXPLORER_METRICS } from '../data/explorer';
+import { TERM_PLAYBOOKS } from '../data/playbooks';
 import { TERM_BY_EXP_ID } from '../data/terms';
+import { MovementPlaybookCards } from '../components/MovementPlaybookCards';
 import type { RippleChipTone } from '../types';
 
 function chipTone(tone: RippleChipTone): string {
@@ -316,6 +318,24 @@ export function ExplorerView() {
             </div>
           </div>
         </div>
+
+        {/* Interactive What to Check & What to Do Playbook */}
+        {linkedTerm && TERM_PLAYBOOKS[linkedTerm.id] && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10, paddingTop: 6 }}>
+            <div className="section-label" style={{ marginBottom: 0 }}>
+              <span>What to Check &amp; Do When {metric.name} Moves (Interactive Checklist)</span>
+              <span style={{ textTransform: 'none', fontWeight: 500, fontSize: 11.5 }}>
+                Tick off steps while diagnosing a campaign
+              </span>
+            </div>
+            <MovementPlaybookCards
+              metricId={`exp-${metric.id}`}
+              metricName={metric.name}
+              dir={metric.direction}
+              playbook={TERM_PLAYBOOKS[linkedTerm.id]}
+            />
+          </div>
+        )}
       </div>
     </div>
   );

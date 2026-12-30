@@ -51,7 +51,7 @@ export function LearnView() {
           <p className="page-subtitle">
             {activeTrack
               ? activeTrack.description
-              : `All ${ALL_TERMS.length} pre-loaded terms across 12 tracks — every card includes explanations, worked examples, common mistakes, and cause-and-effect ripples.`}
+              : `All ${ALL_TERMS.length} pre-loaded terms across 12 tracks — every card includes explanations, worked examples, ripples, and interactive When ↑ / When ↓ check & action playbooks.`}
           </p>
         </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>

@@ -154,6 +154,16 @@ export interface RippleImpact {
   type: CausalType;
 }
 
+export interface DirectionChecklist {
+  checks: string[];
+  actions: string[];
+}
+
+export interface MetricPlaybook {
+  whenUp: DirectionChecklist;
+  whenDown: DirectionChecklist;
+}
+
 export interface FormulaVar {
   symbol: string;
   meaning: string;
